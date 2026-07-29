@@ -643,7 +643,7 @@ const LanHouseStorage = (() => {
 
     /* ──────────────── RESPONSIVE ──────────────── */
 
-    @media (max-width: 860px) {
+    @media screen and (max-width: 860px) {
       html, body {
         overflow: auto;
       }
@@ -700,25 +700,38 @@ const LanHouseStorage = (() => {
     /* ──────────────── PRINT STYLES ──────────────── */
 
     @media print {
-      body {
-        background: #fff;
+      html, body {
+        overflow: visible !important;
+        height: auto !important;
+        background: #fff !important;
       }
 
-      /* Mostra apenas o documento (conteúdo do recibo) */
-      body * {
-        visibility: hidden !important;
+      .app {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
       }
 
-      #area-impressao,
-      #area-impressao * {
-        visibility: visible !important;
+      .app-header,
+      .sidebar {
+        display: none !important;
+      }
+
+      .preview-area {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #fff !important;
+        overflow: visible !important;
+        min-height: auto !important;
       }
 
       #area-impressao {
         display: block !important;
+        position: static !important;
         width: 210mm;
-        min-height: 297mm;
-        margin: 0;
+        min-height: auto;
+        margin: 0 auto;
         padding: 15mm 20mm;
         font-family: "Segoe UI", Arial, sans-serif;
         font-size: 11pt;
@@ -738,18 +751,28 @@ const LanHouseStorage = (() => {
         border: none;
         border-radius: 0;
         page-break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       #receipt {
         padding: 0 !important;
         max-width: 100%;
-        box-shadow: none;
-        border: none;
-        border-radius: 0;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
       }
 
       .receipt-badge {
         display: none !important;
+      }
+
+      .receipt-grid {
+        grid-template-columns: 1fr 1fr !important;
+      }
+
+      .receipt-field.full {
+        grid-column: 1 / -1 !important;
       }
 
       @page {
