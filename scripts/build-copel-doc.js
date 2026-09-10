@@ -122,6 +122,15 @@ const overridesEmbedded = `
 #copel-doc #outline {
   display: none !important;
 }
+/* Fontes do PDF são subset — letras ausentes (ex.: G,K,Q,V,X,Y,Z) caíam em outra fonte */
+#copel-doc [data-campo="nome-linha"],
+#copel-doc [data-campo="boleto-nome"],
+#copel-doc [data-campo="boleto-nome2"] {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+#copel-doc [data-campo="nome-linha"] {
+  font-weight: 700 !important;
+}
 @media screen {
   #copel-doc {
     margin: 0 !important;
