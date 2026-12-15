@@ -70,6 +70,7 @@ const CAMPOS_POR_INDICE = {
   149: "iluminacao-publica",
   151: "valor-total-num",
   133: "reaviso-debitos",
+  134: "periodo-bandeira",
   135: "reaviso-linha1",
   136: "reaviso-linha2",
   137: "reaviso-linha3",
