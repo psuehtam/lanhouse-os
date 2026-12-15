@@ -61,6 +61,8 @@ const CAMPOS_POR_INDICE = {
   22: "cpf-linha",
   23: "nota-fiscal-emissao",
   28: "protocolo-autorizacao",
+  // Histórico de consumo: 13 meses, do mês de referência para trás
+  ...Object.fromEntries(Array.from({ length: 13 }, (_, i) => [84 + i, `hist-mes-${i}`])),
   126: "leitura-ant-num",
   127: "leitura-atual-num",
   129: "consumo-faturado",
@@ -68,6 +70,7 @@ const CAMPOS_POR_INDICE = {
   149: "iluminacao-publica",
   151: "valor-total-num",
   133: "reaviso-debitos",
+  134: "periodo-bandeira",
   135: "reaviso-linha1",
   136: "reaviso-linha2",
   137: "reaviso-linha3",
@@ -130,6 +133,10 @@ const overridesEmbedded = `
 }
 #copel-doc [data-campo="nome-linha"] {
   font-weight: 700 !important;
+}
+/* Meses do histórico mudam com a referência; os mais largos (NOV, DEZ) passavam da caixa e eram cortados */
+#copel-doc .c:has(> [data-campo^="hist-mes-"]) {
+  overflow: visible !important;
 }
 @media screen {
   #copel-doc {
